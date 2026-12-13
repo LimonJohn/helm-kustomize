@@ -1,0 +1,11 @@
+Third-party materials
+=====================
+
+The Postman collection `src/application_tests.postman_collection.json` was
+provided by School 21 for the DO12 assignment. It is included for
+demonstration only and is not covered by the MIT license for the original
+code in this repository.
+
+The application source is not included here. It is available in the
+`k3s-ha` repository, which provides the cluster and application used by
+this deployment.

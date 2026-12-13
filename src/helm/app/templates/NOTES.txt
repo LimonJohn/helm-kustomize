@@ -1,0 +1,6 @@
+DO12 hotel application deployed.
+
+Release:   {{ .Release.Name }}
+Namespace: {{ .Release.Namespace }}
+
+Сервисы приложения и БД (Postgres, RabbitMQ) развёрнуты в этом namespace.

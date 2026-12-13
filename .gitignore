@@ -1,0 +1,29 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+kubeconfig
+*kubeconfig*
+src/k8s/infra/cert-manager/acme-dns-secret.yaml
+
+# Helm
+src/helm/**/charts/*.tgz
+src/*.tgz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Java / Maven
+**/target/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated Kustomize output
+production.yaml

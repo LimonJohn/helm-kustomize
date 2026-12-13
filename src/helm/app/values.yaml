@@ -1,0 +1,47 @@
+image:
+  registry: 192.168.123.11:30500
+  tag: do11
+
+services:
+  - { name: session-service, port: 8081, db: users_db }
+  - { name: hotel-service,   port: 8082, db: hotels_db }
+  - { name: booking-service, port: 8083, db: reservations_db }
+  - { name: payment-service, port: 8084, db: payments_db }
+  - { name: loyalty-service, port: 8085, db: balances_db, extraEnv: { SPRING_JPA_HIBERNATE_DDL_AUTO: update } }
+  - { name: report-service,  port: 8086, db: statistics_db }
+  - { name: gateway-service, port: 8087, replicas: 3 }
+
+postgres:
+  user: postgres
+  password: postgres
+  node: k3s-1
+rabbitmq:
+  user: app
+  password: app
+
+config:
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  RABBIT_MQ_HOST: rabbitmq
+  RABBIT_MQ_PORT: "5672"
+  RABBIT_MQ_QUEUE_NAME: messagequeue
+  RABBIT_MQ_EXCHANGE: messagequeue-exchange
+  SESSION_SERVICE_HOST: session-service
+  SESSION_SERVICE_PORT: "8081"
+  HOTEL_SERVICE_HOST: hotel-service
+  HOTEL_SERVICE_PORT: "8082"
+  BOOKING_SERVICE_HOST: booking-service
+  BOOKING_SERVICE_PORT: "8083"
+  PAYMENT_SERVICE_HOST: payment-service
+  PAYMENT_SERVICE_PORT: "8084"
+  LOYALTY_SERVICE_HOST: loyalty-service
+  LOYALTY_SERVICE_PORT: "8085"
+  REPORT_SERVICE_HOST: report-service
+  REPORT_SERVICE_PORT: "8086"
+
+ingress:
+  host: do11.realmi.jumpingcrab.com
+  tlsSecret: wildcard-realmi-tls
+
+certificate:
+  dnsName: "*.realmi.jumpingcrab.com"

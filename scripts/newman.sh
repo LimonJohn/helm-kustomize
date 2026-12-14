@@ -3,7 +3,11 @@ set -euo pipefail
 
 : "${API_HOST:?Set API_HOST without a port, for example API_HOST=https://do11.example.com}"
 
-newman run src/application_tests.postman_collection.json \
+command -v newman >/dev/null 2>&1 || { echo "newman not found in PATH" >&2; exit 1; }
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+newman run "$ROOT/src/application_tests.postman_collection.json" \
   --env-var "API_HOST=${API_HOST}" \
   --env-var "USERS_PORT=${USERS_PORT:-8081}" \
   --env-var "GATEWAY_PORT=${GATEWAY_PORT:-8087}" \

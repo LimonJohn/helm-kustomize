@@ -164,6 +164,12 @@ kubectl port-forward svc/gateway-service 8087:8087 -n app
 API_HOST=http://localhost USERS_PORT=8081 GATEWAY_PORT=8087 make test
 ```
 
+`scripts/newman.sh` работает без Makefile и из любого рабочего каталога:
+
+```bash
+API_HOST=https://do11.example.com USERS_PORT=8443 GATEWAY_PORT=8443 bash scripts/newman.sh
+```
+
 ## Что реализовано
 
 Kustomize:
